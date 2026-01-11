@@ -1,0 +1,128 @@
+<!-- <p>td-form works!</p> -->
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card">
+                <div class="card-body">
+                      <form #signup="ngForm" (ngSubmit)="onSignUp()">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input class="form-control" type="text" name="userName"
+                     ngModel #userName="ngModel" required minlength="6"
+                      maxlength="12" pattern="^(?=.{3,20}$)(?![_.])[a-zA-Z0-9._]+(?<![_.])$">
+                    <strong *ngIf="userName.touched && userName.hasError('required')" class="text-danger">
+                       Username is required field.
+                    </strong>
+                    <strong *ngIf="userName.touched && userName.hasError('minlength')" class="text-danger">
+                    
+                        Min length of userName shoulde be 6.
+                  </strong>
+                    <strong  *ngIf='maxLengthFlag' class="text-danger">
+                     Maxlength of userName shoulde be 12.
+                    </strong>
+                    <strong *ngIf="userName.dirty && userName.hasError('pattern')" class="text-danger">
+                     Please Enter valid email.(abc_123)
+                    </strong>
+
+                </div>
+                
+
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="text" ngModel
+                     required
+                      class="form-control"
+                       id="email"
+                       name="email"
+                       #email="ngModel"
+                       pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                       >
+
+                       <strong class="text-danger"
+                      *ngIf="email.touched && email.hasError('required')"
+                       >
+                       Email is mandotary field.
+                      </strong>
+                      <strong class="text-danger"
+                      *ngIf="email.touched && email.hasError('pattern')">
+                        Please enter valid email.
+                      </strong>
+                </div>
+
+                <div class="form-group">
+                   <label for="secQuestion">Secret Question</label>
+                   <select
+                   name="secQuestion"
+                   id="secQuestion"
+                   required
+                   ngModel
+                   class="form-control"
+                   #secQuestion="ngModel"
+                   >
+                    <option value="favBook">faviorate Book</option>
+                    <option value="favBook">faviorate Sport</option>
+
+                   </select>
+
+                   <strong class="text-danger"
+                   *ngIf="secQuestion.touched && secQuestion.hasError('required')"
+                   >
+                       Secret Question is mandotary field
+                   </strong>
+                </div>
+
+
+                <div class="form-group">
+                     <label for="answer">Answer</label>
+                     <textarea
+                     id="answer"
+                     ngModel
+                     #answer="ngModel"
+                     class="form-control"
+                     required
+                     name="answer"
+                     row="4"
+                    
+                     >
+                    </textarea>
+
+                 <strong class="text-danger"
+                   *ngIf="answer.touched && answer.hasError('required')"
+                   >
+                       Answer is mandotary field
+                   </strong>
+                    
+                </div>
+
+                 <div class="form-group">
+                    <label [for]="moc" *ngFor="let moc of mocArr">
+                        <input type="radio" ngModel [value]="moc.mode"
+                         name="moc"
+                         [id]="moc.mode"
+                         
+                        >
+                        {{moc.mode}}
+                    </label>
+                    
+                 </div>
+
+                  <div class="form-group">
+                    <label for="isSubscribe">
+                        <input type="checkbox" ngModel name="isSubscribe" id="isSubscribe">
+                         Subscribe for daily mails.
+                    </label>
+                  </div>
+                
+
+                <button class="btn btn-lg btn-primary" [disabled]="signup.invalid">Signup</button>
+            </form>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+    <div class="row">
+        {{value|json}}
+    </div>
+</div>
